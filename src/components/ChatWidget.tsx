@@ -3,9 +3,9 @@ import { useChatStream } from '../hooks/useChatStream'
 
 const SUGGESTIONS = [
   '한강페이는 어떤 서비스인가요?',
+  '부하 테스트에서 찾은 병목은 무엇이었나요?',
   '중복 결제는 어떻게 막았나요?',
   '은행 응답이 끊긴 결제는 어떻게 복구하나요?',
-  '부하 테스트에서 찾은 병목은 무엇이었나요?',
 ]
 
 // [label](url) 형태를 링크로 렌더
