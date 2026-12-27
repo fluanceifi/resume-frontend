@@ -27,7 +27,7 @@
 | `knowledge.md` | RAG 지식베이스 원본(사람이 읽고 수정) |
 | `scripts/build-embeddings.mjs` | knowledge.md 청킹 → 임베딩 → `api/_data/embeddings.json` |
 | `api/chat.ts` | Edge 함수: 검색 + OpenAI 챗 스트리밍(SSE) |
-| `api/_data/embeddings.json` | 청크 임베딩. 빌드 때 재생성되며, 키가 없는 환경을 위해 커밋도 해 둔다 |
+| `api/_data/embeddings.json` | 청크 임베딩. 배포 빌드 때 만들어지고, 저장소에는 빈 파일을 둔다 |
 | `src/hooks/useChatStream.ts` | SSE를 읽어 토큰을 라이브로 append |
 | `src/components/ChatWidget.tsx` | 플로팅 버튼 + 챗 패널 |
 | `src/App.tsx` | PDF 뷰어 + 위젯 |
@@ -50,8 +50,8 @@ OPENAI_API_KEY=sk-... npm run embeddings
 git add api/_data/embeddings.json && git commit -m "chore: 임베딩 재생성"
 ```
 
-> `OPENAI_API_KEY`가 없는 환경에서는 재생성을 건너뛰고 커밋된 `embeddings.json`을 그대로 쓴다.
-> 빌드는 실패하지 않지만, 그 배포에는 `knowledge.md` 변경이 반영되지 않는다.
+> 임베딩을 다시 만들지 못하면(키 없음, 한도 초과, API 오류) 커밋된 `embeddings.json`이 지금 `knowledge.md`와 같은 내용일 때만 그대로 쓴다.
+> 내용이 다르면 파일을 비우고 배포한다. 이때 챗봇은 옛 내용으로 답하지 않고 갱신 중이라는 안내만 보낸다. 빌드는 실패하지 않는다.
 
 ## 로컬 개발
 

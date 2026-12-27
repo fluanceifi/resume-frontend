@@ -14,18 +14,7 @@ const OUT = resolve(ROOT, 'api/_data/embeddings.json')
 const EMBED_MODEL = 'text-embedding-3-small'
 const MAX_CHARS = 1800 // 청크당 최대 글자 수
 
-// 키가 없을 때: 이미 커밋된 embeddings.json이 있으면 그걸 유지하고 빌드를 계속한다.
-// (키 없이도 프론트 빌드는 되어야 하므로 실패시키지 않는다. 단, 지식베이스 변경은 반영되지 않는다.)
 const apiKey = process.env.OPENAI_API_KEY
-if (!apiKey) {
-  if (existsSync(OUT)) {
-    console.warn('[embeddings] OPENAI_API_KEY가 없어 재생성을 건너뜁니다. 기존 embeddings.json을 그대로 사용합니다.')
-    console.warn('[embeddings] knowledge.md를 고쳤다면 이 빌드에는 반영되지 않습니다.')
-    process.exit(0)
-  }
-  console.error('[embeddings] OPENAI_API_KEY가 없고 기존 embeddings.json도 없어 생성할 수 없습니다.')
-  process.exit(1)
-}
 
 /** knowledge.md를 헤딩(##/###) 기준으로 청킹. 각 청크는 상위 ## 헤딩을 문맥으로 함께 담는다. */
 function chunk(md) {
@@ -76,27 +65,40 @@ async function embed(input) {
   return json.data.map(d => d.embedding)
 }
 
+// 커밋된 embeddings.json이 지금 knowledge.md로 만든 것인지 확인한다.
+function committedIsCurrent() {
+  if (!existsSync(OUT)) return false
+  const { model, records } = JSON.parse(readFileSync(OUT, 'utf8'))
+  return model === EMBED_MODEL && records.length === chunks.length && records.every((r, i) => r.text === chunks[i])
+}
+
+function save(dim, records) {
+  mkdirSync(dirname(OUT), { recursive: true })
+  writeFileSync(OUT, JSON.stringify({ model: EMBED_MODEL, dim, records }))
+}
+
 const md = readFileSync(KNOWLEDGE, 'utf8')
 const chunks = chunk(md)
 console.log(`[embeddings] 청크 ${chunks.length}개 임베딩 중 (model=${EMBED_MODEL})...`)
 
-// 임베딩 생성이 실패해도 배포는 계속되어야 한다. 키 만료·한도 초과·OpenAI 장애로
-// 사이트 전체 빌드가 깨지면 안 되므로, 커밋된 embeddings.json이 있으면 그걸 쓰고 넘어간다.
+// 임베딩 생성이 실패해도 배포는 계속되어야 한다. 키 만료·한도 초과·OpenAI 장애로 사이트 전체 빌드가 깨지면 안 된다.
+// 커밋된 embeddings.json이 최신이면 그대로 쓰고, 옛 내용이면 비워서 챗봇이 옛 내용으로 답하지 않게 한다.
 try {
+  if (!apiKey) throw new Error('OPENAI_API_KEY가 없습니다')
   const vectors = await embed(chunks) // 배치 임베딩 (한 번에 전송)
   const records = chunks.map((text, i) => ({ id: i, text, embedding: vectors[i] }))
 
-  mkdirSync(dirname(OUT), { recursive: true })
-  writeFileSync(OUT, JSON.stringify({ model: EMBED_MODEL, dim: vectors[0].length, records }))
+  save(vectors[0].length, records)
   console.log(`[embeddings] 완료: ${OUT} (${records.length}개, dim=${vectors[0].length})`)
 } catch (err) {
   const reason = err?.message ?? String(err)
-  if (existsSync(OUT)) {
-    console.warn(`[embeddings] 재생성 실패로 건너뜁니다: ${reason}`)
-    console.warn('[embeddings] 커밋된 embeddings.json으로 배포를 계속합니다.')
-    console.warn('[embeddings] knowledge.md 변경은 이 배포에 반영되지 않습니다. OPENAI_API_KEY와 사용 한도를 확인하세요.')
-    process.exit(0)
+  if (committedIsCurrent()) {
+    console.warn(`[embeddings] 재생성 실패: ${reason}`)
+    console.warn('[embeddings] 커밋된 embeddings.json이 knowledge.md와 같은 내용이라 그대로 사용합니다.')
+  } else {
+    save(0, [])
+    console.error(`[embeddings] 재생성 실패: ${reason}`)
+    console.error('[embeddings] 커밋된 embeddings.json이 없거나 옛 내용이라 비워 둡니다. 이 배포의 챗봇은 갱신 중 안내만 보냅니다.')
+    console.error('[embeddings] OPENAI_API_KEY와 사용 한도를 확인한 뒤 다시 배포하세요.')
   }
-  console.error(`[embeddings] 재생성 실패, 대체할 embeddings.json도 없습니다: ${reason}`)
-  process.exit(1)
 }

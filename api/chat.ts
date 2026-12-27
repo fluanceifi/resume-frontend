@@ -121,6 +121,8 @@ export default async function handler(req: Request, ctx?: EdgeContext): Promise<
       controller.enqueue(encoder.encode(': connected\n\n'))
 
       try {
+        // 배포 때 최신 임베딩을 만들지 못하면 build-embeddings.mjs가 자료를 비워 둔다. 옛 내용으로 답하지 않고 안내만 보낸다.
+        if (RECORDS.length === 0) { send({ error: '챗봇 자료를 최신 포트폴리오에 맞춰 갱신하는 중이에요. 궁금한 점은 gksrnr66@gmail.com으로 보내주세요.' }); return finish() }
         const apiKey = (globalThis as { process?: { env?: Record<string, string> } }).process?.env?.OPENAI_API_KEY
         if (!apiKey) { send({ error: '서버에 OPENAI_API_KEY가 설정되지 않았습니다.' }); return finish() }
         if (!query) { send({ error: '질문을 입력해주세요.' }); return finish() }
