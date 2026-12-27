@@ -2,7 +2,7 @@ import hangangPayScreens from '../assets/hangang-pay-screens.webp'
 
 // 한강페이 항목은 PDF의 문제 해결 제목과 '선 요약'을 옮긴 것이라, PDF가 바뀌면 이 파일의 문구도 함께 고친다.
 const HANGANG_PAY_FACTS = [
-  ['기간', '2026.04.23 ~ 06.17 (8주) · 개선\u00a02026.12'],
+  ['기간', '2026.04.23 ~ 06.17 (8주) · 개선\u00a0~2026.12'],
   ['인원', '6명'],
   ['역할', 'Technical Leader, 결제·취소 도메인, 인프라'],
   ['기술', 'Java, Spring Boot, MySQL, Redis, RabbitMQ, Hyperledger Besu, Docker, Nginx, WireGuard'],
