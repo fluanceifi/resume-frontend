@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import { useChatStream } from '../hooks/useChatStream'
 
 const SUGGESTIONS = [
-  '가장 자신 있는 프로젝트는?',
-  '한강페이에서 중복 결제는 어떻게 막았나요?',
-  '대용량 데이터 성능 최적화 경험이 있나요?',
-  'DB 고가용성은 어떻게 다뤘나요?',
+  '한강페이는 어떤 서비스인가요?',
+  '중복 결제는 어떻게 막았나요?',
+  '은행 응답이 끊긴 결제는 어떻게 복구하나요?',
+  '부하 테스트에서 찾은 병목은 무엇이었나요?',
 ]
 
 // [label](url) 형태를 링크로 렌더
@@ -92,7 +92,7 @@ export default function ChatWidget() {
           {showSuggestions ? (
             <div className="chat-welcome">
               <p className="chat-welcome-title">무엇이든 물어보세요 👋</p>
-              <p className="chat-welcome-sub">포트폴리오에 담긴 3개 프로젝트(한강페이 · SMU CLUB · Woori Card Scope)를 바탕으로 답해드려요.</p>
+              <p className="chat-welcome-sub">예금토큰 기반 결제 플랫폼 한강페이를 만들며 풀었던 문제들을 바탕으로 답해드려요.</p>
               <div className="chat-chips">
                 {SUGGESTIONS.map(s => (
                   <button key={s} className="chat-chip" onClick={() => submit(s)}>{s}</button>
