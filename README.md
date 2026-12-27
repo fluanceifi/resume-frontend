@@ -31,6 +31,7 @@
 | `src/hooks/useChatStream.ts` | SSE를 읽어 토큰을 라이브로 append |
 | `src/components/ChatWidget.tsx` | 플로팅 버튼 + 챗 패널 |
 | `src/App.tsx` | PDF 뷰어 + 위젯 |
+| `src/components/WebIntro.tsx` | 모바일처럼 PDF를 화면에 띄울 수 없는 환경에서 PDF 대신 보여주는 소개. PDF 내용이 바뀌면 문구도 함께 고친다 |
 | `src/assets/portfolio*.pdf` | 포트폴리오 PDF. 파일명(날짜) 최신본을 빌드 시 자동 선택(`App.tsx`의 `import.meta.glob`), Vite 해시 URL로 캐시 무효화 |
 
 ## 지식베이스 갱신
