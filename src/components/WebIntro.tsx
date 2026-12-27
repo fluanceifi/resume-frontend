@@ -1,6 +1,6 @@
 import hangangPayScreens from '../assets/hangang-pay-screens.webp'
 
-// 성능 수치는 PDF 1쪽, 한강페이 항목은 PDF의 문제 해결 제목과 '선 요약'을 옮긴 것이라, PDF가 바뀌면 이 파일의 문구도 함께 고친다.
+// 성능 수치와 한강페이 항목은 PDF의 문제 해결에서 수치, 제목, '선 요약'을 옮긴 것이라, PDF가 바뀌면 이 파일도 함께 고친다.
 const HANGANG_PAY_METRICS = [
   { label: '성공한 결제 응답', stat: 'p95', before: '13.9초', after: '1.74초', change: '87% 단축' },
   { label: '거절한 요청 응답', stat: '평균', before: '7.43초', after: '0.006초', change: '99.9% 단축' },
@@ -10,10 +10,14 @@ const HANGANG_PAY_FACTS = [
   ['기간', '2026.04.23 ~ 06.17 (8주) · 개선\u00a0~2026.12'],
   ['인원', '6명'],
   ['역할', 'Technical Leader, 결제·취소 도메인, 인프라'],
-  ['기술', 'Java, Spring Boot, MySQL, Redis, RabbitMQ, Hyperledger Besu, Docker, Nginx, WireGuard'],
+  ['기술', 'Java, Spring Boot, MySQL, Redis, RabbitMQ, Hyperledger Besu, Docker, Nginx'],
 ]
 
 const HANGANG_PAY_WORK = [
+  {
+    title: '요청 제한으로도 줄지 않던 응답 시간을 87% 줄이기',
+    body: '요청 제한을 켜도 응답 시간이 줄지 않아, 요청이 기다리는 곳을 따라가 원인 두 가지를 찾았습니다. 넘친 요청은 DB 커넥션을 기다리기 전에 거절하고, 지갑 하나를 잠글 때 표 전체가 잠기지 않게 고쳤습니다.',
+  },
   {
     title: '같은 결제가 두 번 실행되지 않게 하기',
     body: '결제를 시도와 실행으로 나누고 단계마다 키로 중복을 막았습니다. 같은 결제 번호로 동시에 온 실행 10건 중 1건만 처리됐습니다.',
@@ -33,10 +37,6 @@ const HANGANG_PAY_WORK = [
   {
     title: '블록체인 반영을 분리하고 순서 지키기 (팀 공동 설계)',
     body: '은행 원장과 보낼 메시지를 한 트랜잭션에 저장하고, 지갑마다 순번대로 RabbitMQ에 발행합니다(아웃박스). 블록체인 확정을 기다리지 않고 응답하면서, 같은 사용자의 결제와 취소는 순서대로 반영됩니다.',
-  },
-  {
-    title: '요청 제한으로도 줄지 않던 응답 시간을 87% 줄이기',
-    body: '요청 제한을 켜도 응답 시간이 줄지 않아, 요청이 기다리는 곳을 따라가 원인 두 가지를 찾았습니다. 넘친 요청은 DB 커넥션을 기다리기 전에 거절하고, 지갑 하나를 잠글 때 표 전체가 잠기지 않게 고쳤습니다.',
   },
 ]
 
