@@ -73,6 +73,19 @@ body { background: var(--bg); color: #fff; }
 .intro h2 + .intro-lead { margin-top: 6px; }
 .intro-screens { display: block; width: 100%; max-width: 305px; height: auto; margin: 0 auto 20px; }
 
+.intro .intro-metrics-title { margin-top: 32px; font-size: 16px; line-height: 1.5; }
+.intro-metrics > div {
+  display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 14px; padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.intro-metrics dt { flex: 0 0 100%; font-size: 14px; }
+.intro-metrics small { color: #9aa2b1; font-size: 12px; }
+.intro-metrics dd { color: #9aa2b1; font-size: 17px; line-height: 1.5; }
+.intro-metrics dt + dd { min-width: 8.2em; }
+.intro-metrics strong { color: #fff; }
+.intro-metrics .intro-change { color: #b4b0ff; font-size: 22px; font-weight: 700; }
+.intro .intro-note { margin-top: 10px; color: #9aa2b1; font-size: 13px; }
+
 .intro-facts { display: grid; gap: 6px; font-size: 14px; }
 .intro-facts > div { display: grid; grid-template-columns: 2.5em 1fr; gap: 12px; }
 .intro-facts dt { color: #9aa2b1; }

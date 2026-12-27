@@ -1,6 +1,11 @@
 import hangangPayScreens from '../assets/hangang-pay-screens.webp'
 
-// 한강페이 항목은 PDF의 문제 해결 제목과 '선 요약'을 옮긴 것이라, PDF가 바뀌면 이 파일의 문구도 함께 고친다.
+// 성능 수치는 PDF 1쪽, 한강페이 항목은 PDF의 문제 해결 제목과 '선 요약'을 옮긴 것이라, PDF가 바뀌면 이 파일의 문구도 함께 고친다.
+const HANGANG_PAY_METRICS = [
+  { label: '성공한 결제 응답', stat: 'p95', before: '13.9초', after: '1.74초', change: '87% 단축' },
+  { label: '거절한 요청 응답', stat: '평균', before: '7.43초', after: '0.006초', change: '99.9% 단축' },
+]
+
 const HANGANG_PAY_FACTS = [
   ['기간', '2026.04.23 ~ 06.17 (8주) · 개선\u00a0~2026.12'],
   ['인원', '6명'],
@@ -30,8 +35,8 @@ const HANGANG_PAY_WORK = [
     body: '은행 원장과 보낼 메시지를 한 트랜잭션에 저장하고, 지갑마다 순번대로 RabbitMQ에 발행합니다(아웃박스). 블록체인 확정을 기다리지 않고 응답하면서, 같은 사용자의 결제와 취소는 순서대로 반영됩니다.',
   },
   {
-    title: '요청 제한을 켜도 지연이 줄지 않은 이유 찾기',
-    body: '초과 요청은 막았지만 성공한 요청의 p95는 7.85초에서 8.19초로 줄지 않았습니다. 거절할 요청까지 DB 커넥션을 기다리고, 지갑 하나를 잠그려다 표 전체를 잠그던 것을 찾아 고쳤습니다.',
+    title: '요청 제한으로도 줄지 않던 응답 시간을 87% 줄이기',
+    body: '요청 제한을 켜도 응답 시간이 줄지 않아, 요청이 기다리는 곳을 따라가 원인 두 가지를 찾았습니다. 넘친 요청은 DB 커넥션을 기다리기 전에 거절하고, 지갑 하나를 잠글 때 표 전체가 잠기지 않게 고쳤습니다.',
   },
 ]
 
@@ -50,6 +55,19 @@ export default function WebIntro({ pdfUrl }: { pdfUrl: string }) {
           기능이 동작하는 데서 멈추지 않고 왜 그렇게 동작하는지 확인합니다. 해결한 문제와 고민한 과정은 기록으로 남깁니다.
         </p>
         <a href={pdfUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">포트폴리오 PDF 열기</a>
+        <h2 className="intro-metrics-title">한강페이 성능 개선</h2>
+        <dl className="intro-metrics">
+          {HANGANG_PAY_METRICS.map(({ label, stat, before, after, change }) => (
+            <div key={label}>
+              <dt>{label} <small>{stat}</small></dt>
+              <dd>{before} → <strong>{after}</strong></dd>
+              <dd className="intro-change">{change}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="intro-note">
+          한 가맹점에 초당 70건을 보낸 부하 시험입니다. 고치기 전과 뒤를 4코어 서버 한 대에서 같은 조건으로 쟀습니다.
+        </p>
       </section>
 
       <section>
