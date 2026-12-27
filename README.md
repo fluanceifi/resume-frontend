@@ -17,7 +17,7 @@
 ```
 
 - 프론트와 API가 **하나의 Vercel 프로젝트**에 함께 배포된다(같은 오리진, CORS 불필요).
-- 지식베이스 원본: `knowledge.md` (유승준 본인의 1인칭 기록 — 프로필/이력/성향 + 프로젝트 4개: 한강페이 · SMU CLUB · Woori Card Scope · Hybrid RAG + 이 사이트 자체).
+- 지식베이스 원본: `knowledge.md` (유승준 본인의 1인칭 기록 — 프로필/이력/성향 + 금융 프로젝트 한강페이 + 챗봇 안내).
 - 임베딩은 질의마다 만들지 않고 **사전 생성**해 `api/_data/embeddings.json`에 둔다. Vercel 빌드(`buildCommand`)가 `npm run embeddings`를 먼저 돌리므로, `knowledge.md`만 고쳐 push하면 배포 시점에 자동으로 다시 만들어진다.
 
 ## 주요 파일
