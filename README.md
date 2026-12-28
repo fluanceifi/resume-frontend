@@ -17,7 +17,7 @@
 ```
 
 - 프론트와 API가 **하나의 Vercel 프로젝트**에 함께 배포된다(같은 오리진, CORS 불필요).
-- 지식베이스 원본: `knowledge.md` (유승준 본인의 1인칭 기록 — 프로필/이력/성향 + 프로젝트 4개: 한강페이 · SMU CLUB · Woori Card Scope · Hybrid RAG + 이 사이트 자체).
+- 지식베이스 원본: `knowledge.md` (유승준 본인의 1인칭 기록 — 프로필/이력/성향 + 금융 프로젝트 한강페이 + 챗봇 안내).
 - 임베딩은 질의마다 만들지 않고 **사전 생성**해 `api/_data/embeddings.json`에 둔다. Vercel 빌드(`buildCommand`)가 `npm run embeddings`를 먼저 돌리므로, `knowledge.md`만 고쳐 push하면 배포 시점에 자동으로 다시 만들어진다.
 
 ## 주요 파일
@@ -27,10 +27,11 @@
 | `knowledge.md` | RAG 지식베이스 원본(사람이 읽고 수정) |
 | `scripts/build-embeddings.mjs` | knowledge.md 청킹 → 임베딩 → `api/_data/embeddings.json` |
 | `api/chat.ts` | Edge 함수: 검색 + OpenAI 챗 스트리밍(SSE) |
-| `api/_data/embeddings.json` | 청크 임베딩. 빌드 때 재생성되며, 키가 없는 환경을 위해 커밋도 해 둔다 |
+| `api/_data/embeddings.json` | 청크 임베딩. 배포 빌드 때 만들어지고, 저장소에는 빈 파일을 둔다 |
 | `src/hooks/useChatStream.ts` | SSE를 읽어 토큰을 라이브로 append |
 | `src/components/ChatWidget.tsx` | 플로팅 버튼 + 챗 패널 |
 | `src/App.tsx` | PDF 뷰어 + 위젯 |
+| `src/components/WebIntro.tsx` | 모바일처럼 PDF를 화면에 띄울 수 없는 환경에서 PDF 대신 보여주는 소개. PDF 내용이 바뀌면 문구도 함께 고친다 |
 | `src/assets/portfolio*.pdf` | 포트폴리오 PDF. 파일명(날짜) 최신본을 빌드 시 자동 선택(`App.tsx`의 `import.meta.glob`), Vite 해시 URL로 캐시 무효화 |
 
 ## 지식베이스 갱신
@@ -49,8 +50,8 @@ OPENAI_API_KEY=sk-... npm run embeddings
 git add api/_data/embeddings.json && git commit -m "chore: 임베딩 재생성"
 ```
 
-> `OPENAI_API_KEY`가 없는 환경에서는 재생성을 건너뛰고 커밋된 `embeddings.json`을 그대로 쓴다.
-> 빌드는 실패하지 않지만, 그 배포에는 `knowledge.md` 변경이 반영되지 않는다.
+> 임베딩을 다시 만들지 못하면(키 없음, 한도 초과, API 오류) 커밋된 `embeddings.json`이 지금 `knowledge.md`와 같은 내용일 때만 그대로 쓴다.
+> 내용이 다르면 파일을 비우고 배포한다. 이때 챗봇은 옛 내용으로 답하지 않고 갱신 중이라는 안내만 보낸다. 빌드는 실패하지 않는다.
 
 ## 로컬 개발
 
