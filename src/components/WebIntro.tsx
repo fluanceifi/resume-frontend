@@ -2,8 +2,8 @@ import hangangPayScreens from '../assets/hangang-pay-screens.webp'
 
 // 성능 수치와 한강페이 항목은 PDF의 문제 해결에서 수치, 제목, '선 요약'을 옮긴 것이라, PDF가 바뀌면 이 파일도 함께 고친다.
 const HANGANG_PAY_METRICS = [
-  { label: '성공한 결제 응답', stat: 'p95', before: '13.9초', after: '1.74초', change: '87% 단축' },
-  { label: '거절한 요청 응답', stat: '평균', before: '7.43초', after: '0.006초', change: '99.9% 단축' },
+  { label: '성공한 결제 응답', stat: 'p95', before: '14.2초', after: '2.40초', change: '83% 단축' },
+  { label: '거절한 요청 응답', stat: '평균', before: '9.31초', after: '0.008초', change: '99.9% 단축' },
 ]
 
 const HANGANG_PAY_FACTS = [
@@ -15,7 +15,7 @@ const HANGANG_PAY_FACTS = [
 
 const HANGANG_PAY_WORK = [
   {
-    title: '요청 제한으로도 줄지 않던 응답 시간을 87% 줄이기',
+    title: '요청 제한으로도 줄지 않던 응답 시간을 83% 줄이기',
     body: '요청 제한을 켜도 응답 시간이 줄지 않아, 요청이 기다리는 곳을 따라가 원인 두 가지를 찾았습니다. 넘친 요청은 DB 커넥션을 기다리기 전에 거절하고, 지갑 하나를 잠글 때 표 전체가 잠기지 않게 고쳤습니다.',
   },
   {
