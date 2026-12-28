@@ -94,6 +94,7 @@ body { background: var(--bg); color: #fff; }
 .intro .intro-work p { margin-top: 4px; }
 
 .intro .intro-education { display: grid; gap: 14px; margin-top: 14px; }
+.intro-education > div + div { padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
 .intro-education dd { color: #9aa2b1; font-size: 14px; }
 
 .intro .intro-contact { display: flex; flex-wrap: wrap; column-gap: 28px; margin-top: 6px; }
