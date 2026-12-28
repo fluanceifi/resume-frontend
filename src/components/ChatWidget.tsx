@@ -8,16 +8,16 @@ const SUGGESTIONS = [
   '은행 응답이 끊긴 결제는 어떻게 복구하나요?',
 ]
 
-// [label](url) 형태를 링크로 렌더
+// [label](url)은 링크로, **굵게**와 `코드`는 그 모양으로 렌더. 답이 오는 중이라 아직 닫히지 않은 표시는 끝까지로 본다
 function renderText(text: string): React.ReactNode[] {
   const out: React.ReactNode[] = []
-  const re = /\[([^\]]+)\]\(([^)]+)\)/g
+  const re = /\[([^\]]+)\]\(([^)]+)\)|\*\*(.+?)(?:\*\*|$)|`([^`\n]+)(?:`|$)/g
   let last = 0, m: RegExpExecArray | null, k = 0
   while ((m = re.exec(text))) {
     if (m.index > last) out.push(text.slice(last, m.index))
-    out.push(
-      <a key={k++} href={m[2]} target="_blank" rel="noopener noreferrer">{m[1]}</a>
-    )
+    if (m[1]) out.push(<a key={k++} href={m[2]} target="_blank" rel="noopener noreferrer">{m[1]}</a>)
+    else if (m[3]) out.push(<strong key={k++}>{renderText(m[3])}</strong>)
+    else out.push(<code key={k++}>{m[4]}</code>)
     last = m.index + m[0].length
   }
   if (last < text.length) out.push(text.slice(last))
