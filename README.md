@@ -12,7 +12,7 @@
 [Vercel Edge Function  api/chat.ts]
   1. 질의 임베딩            (OpenAI text-embedding-3-small)
   2. 코사인 유사도 top-5    (api/_data/embeddings.json)
-  3. 프롬프트 구성 후 챗    (OpenAI gpt-4o-mini, stream)
+  3. 프롬프트 구성 후 챗    (OpenAI gpt-6-luna, stream)
   4. OpenAI SSE → 자체 SSE(data:{"t": token})로 중계
 ```
 

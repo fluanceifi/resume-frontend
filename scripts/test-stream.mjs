@@ -15,7 +15,7 @@ const qv = emb.data[0].embedding
 const ctx = kb.records.map(r=>({r,s:cosine(qv,r.embedding)})).sort((a,b)=>b.s-a.s).slice(0,5).map((x,i)=>`[자료 ${i+1}]\n${x.r.text}`).join('\n\n')
 const system = `너는 유승준 포트폴리오 어시스턴트다. 아래 자료만 근거로 한국어로 간결히 답한다.\n\n${ctx}`
 
-const up = await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${apiKey}`},body:JSON.stringify({model:'gpt-4o-mini',stream:true,temperature:0.3,messages:[{role:'system',content:system},{role:'user',content:q}]})})
+const up = await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${apiKey}`},body:JSON.stringify({model:'gpt-6-luna',reasoning_effort:'none',stream:true,temperature:0.3,messages:[{role:'system',content:system},{role:'user',content:q}]})})
 
 const reader = up.body.getReader(); const dec = new TextDecoder()
 let buf = '', full = '', chunks = 0, t0 = Date.now(), tFirst = 0

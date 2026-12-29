@@ -6,7 +6,7 @@ import kb from './_data/embeddings.json'
 export const config = { runtime: 'edge' }
 
 const EMBED_MODEL = 'text-embedding-3-small' // build-embeddings.mjs와 반드시 동일
-const CHAT_MODEL = 'gpt-4o-mini'
+const CHAT_MODEL = 'gpt-6-luna'
 const TOP_K = 5
 const EMBED_TIMEOUT_MS = 12000
 const CHAT_TIMEOUT_MS = 30000
@@ -144,7 +144,8 @@ export default async function handler(req: Request, ctx?: EdgeContext): Promise<
         const upstream = await fetchWithTimeout('https://api.openai.com/v1/chat/completions', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-          body: JSON.stringify({ model: CHAT_MODEL, messages: buildMessages(query, contexts), stream: true, temperature: 0.3 }),
+          // temperature는 reasoning_effort가 none일 때만 쓸 수 있다
+          body: JSON.stringify({ model: CHAT_MODEL, reasoning_effort: 'none', messages: buildMessages(query, contexts), stream: true, temperature: 0.3 }),
         }, CHAT_TIMEOUT_MS)
 
         if (!upstream.ok || !upstream.body) { send({ error: `AI 응답 생성 실패 (${upstream.status})` }); return finish() }
