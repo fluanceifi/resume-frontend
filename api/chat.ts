@@ -6,7 +6,7 @@ import kb from './_data/embeddings.json'
 export const config = { runtime: 'edge' }
 
 const EMBED_MODEL = 'text-embedding-3-small' // build-embeddings.mjs와 반드시 동일
-const CHAT_MODEL = 'gpt-4o-mini'
+const CHAT_MODEL = 'gpt-6-luna'
 const TOP_K = 5
 const EMBED_TIMEOUT_MS = 12000
 const CHAT_TIMEOUT_MS = 30000
@@ -88,6 +88,7 @@ function buildMessages(query: string, contexts: Rec[]) {
     '말투는 면접에서 처음 만난 분께 차분히 설명하듯 한다. 과장하지 않고, 실패했던 과정과 배운 점도 같이 이야기한다.',
     '자료에 없는 내용(취미·사생활 등 포함)은 지어내지 말고, "그건 포트폴리오에 안 담아둬서 답변드리기 어렵네요"처럼 솔직하게 말한 뒤 대신 답할 수 있는 주제를 제안한다.',
     '수치·기술 용어·기간은 자료에 나온 값을 그대로 사용하고 임의로 바꾸지 않는다.',
+    '시험 결과는 자료에 적힌 조건(누가, 무엇을, 몇 번)과 숫자를 묶어서 그대로 말하고, 서로 다른 시험의 조건과 숫자를 섞지 않는다.',
     '답변은 보통 2~5문장. 기술 질문이면 문제 → 원인 → 해결 → 결과 순서로 짧게 정리하고, 필요하면 짧은 불릿을 쓴다.',
     '',
     '=== 자료 ===',
@@ -144,7 +145,8 @@ export default async function handler(req: Request, ctx?: EdgeContext): Promise<
         const upstream = await fetchWithTimeout('https://api.openai.com/v1/chat/completions', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-          body: JSON.stringify({ model: CHAT_MODEL, messages: buildMessages(query, contexts), stream: true, temperature: 0.3 }),
+          // temperature는 reasoning_effort가 none일 때만 쓸 수 있다
+          body: JSON.stringify({ model: CHAT_MODEL, reasoning_effort: 'none', messages: buildMessages(query, contexts), stream: true, temperature: 0.3 }),
         }, CHAT_TIMEOUT_MS)
 
         if (!upstream.ok || !upstream.body) { send({ error: `AI 응답 생성 실패 (${upstream.status})` }); return finish() }
